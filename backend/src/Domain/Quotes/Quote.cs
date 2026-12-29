@@ -28,7 +28,7 @@ public sealed class Quote
     public PricingTerms Terms { get; private set; } = null!;
     public DateTimeOffset CreatedAt { get; private set; }
     public DateTimeOffset UpdatedAt { get; private set; }
-    public IReadOnlyList<QuoteLine> Lines => lines;
+    public IReadOnlyList<QuoteLine> Lines => [.. lines.OrderBy(l => l.Position)];
     public IReadOnlyList<QuoteVersion> Versions => versions;
 
     public string Code => FormatCode(Number);
@@ -39,7 +39,12 @@ public sealed class Quote
     {
         EnsureDraft();
         lines.Clear();
-        lines.AddRange(newLines);
+        foreach (var line in newLines)
+        {
+            line.Position = lines.Count;
+            lines.Add(line);
+        }
+
         Terms = terms;
         UpdatedAt = now;
     }

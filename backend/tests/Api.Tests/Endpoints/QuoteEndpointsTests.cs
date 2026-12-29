@@ -88,6 +88,22 @@ public sealed class QuoteEndpointsTests(ApiFactory factory) : IClassFixture<ApiF
     }
 
     [Fact]
+    public async Task Keeps_lines_in_the_order_they_were_saved()
+    {
+        var client = await factory.CreateAuthenticatedClientAsync("user@demo.com");
+        var id = await CreateDraftAsync(client);
+        var draft = await DraftRequestAsync(client);
+        string[] names = [.. Enumerable.Range(1, 12).Select(i => $"Etiqueta {i}")];
+
+        var saved = await client.PutAsJsonAsync($"/api/quotes/{id}/draft", draft with { Lines = [.. names.Select(n => draft.Lines[0] with { Description = n })] }, Json);
+        saved.EnsureSuccessStatusCode();
+        var quote = await GetQuoteAsync(client, id);
+
+        Assert.Equal(names, quote.Lines.Select(l => l.Description));
+        Assert.Equal(names, quote.Calculation.Lines.Select(l => l.Description));
+    }
+
+    [Fact]
     public async Task Rejects_invalid_draft()
     {
         var client = await factory.CreateAuthenticatedClientAsync("user@demo.com");

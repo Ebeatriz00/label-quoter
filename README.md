@@ -14,7 +14,15 @@ Cotizador para imprentas de etiquetas: especificación del trabajo, consumo fact
 
 Contraseña: `Demo123!`
 
+![Editor con la etiqueta a escala sobre la mesa de corte](docs/screenshots/editor.png)
+
+<img src="docs/screenshots/editor-mobile.png" alt="El mismo editor en móvil" width="280">
+
 ## Qué muestra
+
+- **Mesa de corte a escala:** la etiqueta se redimensiona arrastrando sus bordes, junto a una moneda de S/ 1, y refleja material y acabados.
+- **Precio al instante:** el borrador se guarda solo y el total se recalcula en el backend.
+- **Buscador global** con `Ctrl K` para saltar a cotizaciones, clientes y páginas.
 
 - **Motor de cálculo en el dominio**, puro y cubierto por pruebas unitarias.
 - **Versiones inmutables:** al emitir se congela un snapshot JSON (cliente, tarifas, entradas y resultado). Los cambios posteriores del tarifario no alteran lo emitido.

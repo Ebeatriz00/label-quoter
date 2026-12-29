@@ -8,6 +8,7 @@ export const useCreateCustomer = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: customersApi.create,
+    meta: { success: 'Cliente guardado' },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['customers'] }),
   })
 }

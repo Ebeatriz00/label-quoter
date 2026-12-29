@@ -1,9 +1,8 @@
 import { downloadFile, http } from '../../shared/api/http'
-import type { QuoteDetail, QuoteStatus, QuoteSummary, SaveDraftInput } from './types'
+import type { QuoteDetail, QuoteSummary, SaveDraftInput } from './types'
 
 export const quotesApi = {
-  list: (status?: QuoteStatus) =>
-    http<QuoteSummary[]>(`/api/quotes${status ? `?status=${status}` : ''}`),
+  list: () => http<QuoteSummary[]>('/api/quotes'),
   get: (id: string) => http<QuoteDetail>(`/api/quotes/${id}`),
   create: (customerId: string) =>
     http<{ id: string; code: string }>('/api/quotes', { method: 'POST', body: { customerId } }),

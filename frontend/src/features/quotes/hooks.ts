@@ -1,32 +1,51 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { quotesApi } from './api'
-import type { QuoteStatus, SaveDraftInput } from './types'
+import type { QuoteDetail, SaveDraftInput } from './types'
 
 const keys = {
   all: ['quotes'] as const,
-  list: (status?: QuoteStatus) => [...keys.all, 'list', status] as const,
+  list: () => [...keys.all, 'list'] as const,
   detail: (id: string) => [...keys.all, 'detail', id] as const,
 }
 
-export const useQuotes = (status?: QuoteStatus) =>
-  useQuery({ queryKey: keys.list(status), queryFn: () => quotesApi.list(status) })
+export const useQuotes = () => useQuery({ queryKey: keys.list(), queryFn: quotesApi.list })
 
 export const useQuote = (id: string) =>
   useQuery({ queryKey: keys.detail(id), queryFn: () => quotesApi.get(id) })
 
-export const useCreateQuote = () => useMutation({ mutationFn: quotesApi.create })
+export const useCreateQuote = () =>
+  useMutation({ mutationFn: quotesApi.create, meta: { success: 'Borrador creado' } })
 
-const useQuoteMutation = <TInput>(mutationFn: (input: TInput) => Promise<unknown>) => {
+const useQuoteMutation = <TInput>(
+  mutationFn: (input: TInput) => Promise<unknown>,
+  success: string,
+) => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn,
+    meta: { success },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.all }),
   })
 }
 
-export const useSaveDraft = (id: string) =>
-  useQuoteMutation((input: SaveDraftInput) => quotesApi.saveDraft(id, input))
+export const useSaveDraft = (id: string) => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (input: SaveDraftInput) => quotesApi.saveDraft(id, input),
+    scope: { id: `draft-${id}` },
+    onMutate: async ({ lines, ...terms }) => {
+      await queryClient.cancelQueries({ queryKey: keys.detail(id) })
+      queryClient.setQueryData<QuoteDetail>(
+        keys.detail(id),
+        (quote) => quote && { ...quote, lines, terms },
+      )
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.all }),
+  })
+}
 
-export const useIssueQuote = (id: string) => useQuoteMutation(() => quotesApi.issue(id))
+export const useIssueQuote = (id: string) =>
+  useQuoteMutation(() => quotesApi.issue(id), 'Versión emitida')
 
-export const useReviseQuote = (id: string) => useQuoteMutation(() => quotesApi.revise(id))
+export const useReviseQuote = (id: string) =>
+  useQuoteMutation(() => quotesApi.revise(id), 'Revisión creada, ya puedes editarla')

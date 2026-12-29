@@ -35,6 +35,7 @@ public sealed class QuoteLine
     }
 
     public Guid Id { get; private set; }
+    public int Position { get; internal set; }
     public string Description { get; private set; } = string.Empty;
     public Guid MaterialId { get; private set; }
     public int Quantity { get; private set; }

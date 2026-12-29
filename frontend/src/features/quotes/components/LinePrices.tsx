@@ -5,10 +5,11 @@ import type { LineResult } from '../types'
 export function LinePrices({ lines }: { lines: LineResult[] }) {
   return (
     <Table
+      caption="Precio por etiqueta"
       rows={lines}
-      rowKey={(l) => l.description + l.quantity}
+      rowKey={(l) => `${lines.indexOf(l)}`}
       columns={[
-        { header: 'Línea', cell: (l) => l.description },
+        { header: 'Etiqueta', cell: (l) => l.description },
         { header: 'Material', cell: (l) => l.materialName },
         { header: 'm² netos', align: 'right', cell: (l) => formatNumber(l.netSquareMeters) },
         {

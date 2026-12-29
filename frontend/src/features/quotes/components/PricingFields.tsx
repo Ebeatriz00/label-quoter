@@ -12,7 +12,7 @@ export function PricingFields() {
   const mode = useWatch({ control, name: 'mode' })
 
   return (
-    <div className="grid gap-4 sm:grid-cols-3">
+    <div className="grid gap-4">
       <Select
         label="Método de precio"
         options={modes.map((m) => ({

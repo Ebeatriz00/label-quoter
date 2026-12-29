@@ -42,8 +42,8 @@ export const draftSchema = z
 export type DraftValues = z.infer<typeof draftSchema>
 export type LineValues = DraftValues['lines'][number]
 
-export const emptyLine = (materialId = ''): LineValues => ({
-  description: '',
+export const emptyLine = (materialId = '', description = ''): LineValues => ({
+  description,
   materialId,
   quantity: 1000,
   widthMm: 50,

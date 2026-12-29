@@ -442,6 +442,10 @@ namespace Infrastructure.Persistence.Migrations
                                 .HasColumnType("uuid[]")
                                 .HasColumnName("optional_charge_ids");
 
+                            b1.Property<int>("Position")
+                                .HasColumnType("integer")
+                                .HasColumnName("position");
+
                             b1.Property<int>("Quantity")
                                 .HasColumnType("integer")
                                 .HasColumnName("quantity");
