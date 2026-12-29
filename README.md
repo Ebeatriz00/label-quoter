@@ -4,7 +4,7 @@ Cotizador para imprentas de etiquetas: especificación del trabajo, consumo fact
 
 > Demo de portafolio con datos ficticios, construida desde cero a partir de un documento funcional propio.
 
-**Demo:** https://label-quoter.erika-fasanando.com · **API:** https://api-label-quoter.erika-fasanando.com/scalar
+**Demo:** https://label-quoter.erika-fasanando.com · **API:** https://label-quoter-api.onrender.com/scalar
 
 | Usuario | Rol | Puede |
 |---|---|---|
